@@ -58,7 +58,7 @@ export default function Hero() {
           <a href="#projects" className="btn btn-fill">
             View My Work
           </a>
-          <a href="/resume.pdf" download className="btn">
+          <a href={`${import.meta.env.BASE_URL}resume.pdf`} download className="btn">
             <Download size={18} />
             Download Resume
           </a>

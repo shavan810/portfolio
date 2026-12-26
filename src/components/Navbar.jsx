@@ -32,7 +32,7 @@ export default function Navbar() {
   });
   const resume = (
     <a
-      href="/resume.pdf"
+      href={`${import.meta.env.BASE_URL}resume.pdf`}
       download="Shavan-Singh-Resume.pdf"
       className="btn !py-2"
     >
