@@ -68,7 +68,9 @@ export default function Hero() {
         </div>
       </div>
       <div className="relative mx-auto w-full max-w-sm md:max-w-md">
-        <AnimatedProfile photo={site.photo} />
+        <AnimatedProfile
+          photo={`${import.meta.env.BASE_URL}images/profile.png`}
+        />
       </div>
       <a
         href="#about"
