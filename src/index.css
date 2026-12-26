@@ -1,0 +1,255 @@
+/* @import "tailwindcss";
+@theme { --font-sans: Manrope, system-ui, sans-serif; --font-display: Sora, system-ui, sans-serif; }
+html { scroll-behavior: smooth; }
+section { scroll-margin-top: 4rem; }
+body { background:#080808; color:#f4f2fa; font-family:var(--font-sans); overflow-x:hidden; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; background:radial-gradient(60rem 40rem at 80% 0,#4c1d9540,transparent),linear-gradient(#ffffff08 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/48px 48px; }
+h1,h2,h3 { font-family:var(--font-display); }
+:focus-visible { outline:2px solid #c4b5fd; outline-offset:3px; }
+@utility glass { background:#ffffff08; border:1px solid #a78bfa30; border-radius:1.25rem; backdrop-filter:blur(12px); box-shadow:0 20px 50px #0006; }
+@utility btn { display:inline-flex; align-items:center; gap:.5rem; border-radius:999px; padding:.75rem 1.4rem; font-weight:600; border:1px solid #a78bfa60; transition:.25s; cursor:pointer; &:hover { border-color:#c4b5fd; box-shadow:0 0 24px #8b5cf660; } }
+@utility btn-fill { background:linear-gradient(120deg,#6d28d9,#9333ea); }
+.particle { position:fixed; width:3px; height:3px; border-radius:9px; background:#a78bfa80; z-index:-1; animation:float 9s ease-in-out infinite alternate; }
+@keyframes float { to { transform:translateY(-60px); opacity:.2 } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } .particle { animation:none } } */
+
+
+@import "tailwindcss";
+
+/* Font Configuration */
+@theme {
+  --font-sans: Manrope, system-ui, sans-serif;
+  --font-display: Sora, system-ui, sans-serif;
+}
+
+/* ==============================
+   DARK THEME - DEFAULT
+============================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-primary: #080808;
+  --bg-secondary: #13101c;
+
+  --text-primary: #f4f2fa;
+  --text-secondary: #a1a1aa;
+
+  --border-color: #a78bfa30;
+  --card-bg: #ffffff08;
+
+  --accent: #a78bfa;
+  --grid-color: #ffffff08;
+
+  --glow-color: #8b5cf660;
+}
+
+/* ==============================
+   LIGHT THEME
+============================== */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: #f8f7fc;
+  --bg-secondary: #ffffff;
+
+  --text-primary: #181525;
+  --text-secondary: #626174;
+
+  --border-color: #7c3aed30;
+  --card-bg: #ffffffcc;
+
+  --accent: #7c3aed;
+  --grid-color: #7c3aed0a;
+
+  --glow-color: #8b5cf625;
+}
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 4rem;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Background Grid and Glow */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      60rem 40rem at 80% 0%,
+      var(--glow-color),
+      transparent
+    ),
+    linear-gradient(
+      var(--grid-color) 1px,
+      transparent 1px
+    ) 0 0 / 48px 48px,
+    linear-gradient(
+      90deg,
+      var(--grid-color) 1px,
+      transparent 1px
+    ) 0 0 / 48px 48px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+}
+
+p {
+  color: inherit;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Text Utilities */
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-muted {
+  color: var(--text-secondary);
+}
+
+/* Focus Accessibility */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   GLASS CARD
+============================== */
+
+@utility glass {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px #0006;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+
+  color: var(--text-primary);
+
+  transition: 0.25s;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 24px var(--glow-color);
+  }
+}
+
+@utility btn-fill {
+  background: linear-gradient(120deg, #6d28d9, #9333ea);
+  color: white;
+  border-color: transparent;
+}
+
+/* ==============================
+   FLOATING PARTICLES
+============================== */
+
+.particle {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+
+  border-radius: 9px;
+  background: var(--accent);
+
+  z-index: -1;
+
+  animation: float 9s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-60px);
+    opacity: 0.2;
+  }
+}
+
+/* ==============================
+   LIGHT MODE CARD SHADOW
+============================== */
+
+[data-theme="light"] .glass {
+  box-shadow: 0 12px 35px rgba(30, 20, 60, 0.06);
+}
+
+[data-theme="light"] body::before {
+  opacity: 0.8;
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .particle {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
