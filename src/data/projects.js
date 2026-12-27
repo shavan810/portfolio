@@ -7,7 +7,7 @@ export const projects = [
     title: "HireSmart",
     subtitle: "AI-Powered Job Portal",
     category: "AI",
-    image: img("hiresmart.png"),
+    image: img("hiresmart.jpeg"),
     description:
       "AI-powered job portal with job seeker and recruiter dashboards, Gemini resume analysis, job management and real-time notifications.",
     tech: ["MERN Stack", "Gemini API", "Cloudinary", "Socket.io"],
@@ -19,7 +19,7 @@ export const projects = [
     title: "FindBack",
     subtitle: "Digital Lost-and-Found Intelligence System",
     category: "MERN",
-    image: img("FINDBACK.png"),
+    image: img("FINDBACK.jpeg"),
     description:
       "A digital platform to report lost and found items, intelligent item matching, notifications and secure authentication.",
     tech: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT"],
@@ -31,7 +31,7 @@ export const projects = [
     title: "E-Commerce UI",
     subtitle: "Modern Online Shopping Interface",
     category: "Frontend",
-    image: img("ecomerce.png"),
+    image: img("ecomerce.jpeg"),
     description:
       "Modern e-commerce frontend featuring product listings, product details, shopping cart, responsive layouts and attractive UI.",
     tech: ["React.js", "JavaScript", "Tailwind CSS", "API Integration"],
@@ -43,7 +43,7 @@ export const projects = [
     title: "Swiggy UI",
     subtitle: "Food Delivery Website Interface",
     category: "Frontend",
-    image: img("swiggy.png"),
+    image: img("swigy.jpeg"),
     description:
       "Food delivery website interface with restaurant listings, food categories, menu cards and responsive design.",
     tech: ["React.js", "JavaScript", "Tailwind CSS"],
@@ -55,7 +55,7 @@ export const projects = [
     title: "Movie Booking System",
     subtitle: "Online Movie Ticket Booking",
     category: "MERN",
-    image: img("movie-booking.png"),
+    image: img("movie.jpeg"),
     description:
       "Movie booking application with movie listings, show timings, seat selection and booking management.",
     tech: ["MongoDB", "Express.js", "React.js", "Node.js"],
@@ -67,7 +67,7 @@ export const projects = [
     title: "Live Chat Application",
     subtitle: "WhatsApp-Inspired Real-Time Chat",
     category: "MERN",
-    image: img("liveapp.png"),
+    image: img("chat.jpeg"),
     description:
       "Real-time messaging application featuring one-to-one conversations, chat interface and instant message delivery.",
     tech: ["React.js", "Node.js", "Socket.io", "MongoDB"],
