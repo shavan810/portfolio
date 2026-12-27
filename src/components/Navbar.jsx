@@ -1,72 +1,108 @@
+
 import { useEffect, useState } from "react";
 import { Menu, X, Download } from "lucide-react";
 import { nav, site } from "../data/site";
 import ThemeToggle from "./ThemeToggle";
+
 export default function Navbar() {
-  const [open, setOpen] = useState(false),
-    [active, setActive] = useState("home");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
+
   useEffect(() => {
     const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
     );
+
     nav.forEach((n) => {
       const el = document.getElementById(n.toLowerCase());
       if (el) io.observe(el);
     });
+
     return () => io.disconnect();
   }, []);
+
   const links = nav.map((n) => {
     const id = n.toLowerCase();
+
     return (
       <a
         key={id}
         href={`#${id}`}
         onClick={() => setOpen(false)}
-        aria-current={active === id ? "true" : undefined}
-        className={`border-b-2 py-1 transition ${active === id ? "border-violet-400 text-white" : "border-transparent text-zinc-400 hover:text-white"}`}
+        aria-current={active === id ? "page" : undefined}
+        className={`border-b-2 py-2 transition-colors ${
+          active === id
+            ? "border-violet-400 text-white"
+            : "border-transparent text-zinc-400 hover:text-white"
+        }`}
       >
         {n}
       </a>
     );
   });
-  const resume = (
-    <a
-      href={`${import.meta.env.BASE_URL}resume.pdf`}
-      download="Shavan-Singh-Resume.pdf"
-      className="btn !py-2"
-    >
-      <Download size={16} />
-      Resume
-    </a>
-  );
+
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-black/60 backdrop-blur">
+    <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-[#080808]">
       <nav
         aria-label="Main"
-        className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3"
+        className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6"
       >
-        <a href="#home" className="font-display text-lg font-bold">
+        <a
+          href="#home"
+          className="min-w-0 truncate font-display text-lg font-bold"
+        >
           {site.name}
         </a>
+
+        {/* Desktop Menu */}
         <div className="hidden items-center gap-5 text-sm lg:flex">
           {links}
-          {resume}
+
+          <a
+            href={`${import.meta.env.BASE_URL}resume.pdf`}
+            download="Shavan-Singh-Resume.pdf"
+            className="btn !py-2"
+          >
+            <Download size={16} />
+            Resume
+          </a>
+
           <ThemeToggle />
         </div>
+
+        {/* Mobile Menu Button */}
         <button
-          className="p-2 lg:hidden"
+          type="button"
+          className="flex shrink-0 items-center justify-center rounded-lg p-2 text-white lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          {open ? <X /> : <Menu />}
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
+
+      {/* Mobile Dropdown */}
       {open && (
-        <div className="flex max-h-[80dvh] flex-col items-start gap-4 overflow-y-auto bg-[#0b0912] p-5 lg:hidden">
+        <div className="flex w-full flex-col gap-3 border-t border-white/10 bg-[#0b0912] px-5 py-4 lg:hidden">
           {links}
-          {resume}
+
+          <a
+            href={`${import.meta.env.BASE_URL}resume.pdf`}
+            download="Shavan-Singh-Resume.pdf"
+            className="btn w-fit !py-2"
+          >
+            <Download size={16} />
+            Resume
+          </a>
+
           <ThemeToggle />
         </div>
       )}
